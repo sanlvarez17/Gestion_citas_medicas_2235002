@@ -1,0 +1,305 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita</title>
+    <style>
+        /* Importar fuente moderna */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        /* Fondo y estructura general */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        details.ver-citas {
+            background-color: #39e4bf;
+            border: 1px solid #4db35e;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        details.ver-citas summary {
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        details.ver-citas ul {
+            margin-top: 8px;
+            list-style: none;
+            padding-left: 10px;
+        }
+        details.ver-citas li {
+            margin-bottom: 5px;
+        }
+
+        /* Contenedor principal */
+        .form-container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: aparecer 0.8s ease-in-out;
+        }
+
+        /* Animación de aparición */
+        @keyframes aparecer {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Título */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        /* Bienvenida */
+        .bienvenida {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Mensajes */
+        .mensajes {
+            margin-bottom: 15px;
+        }
+
+        .mensaje {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffea00;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            animation: parpadeo 1s infinite alternate;
+        }
+
+        @keyframes parpadeo {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0.6;
+            }
+        }
+
+        /* Formularios */
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            text-align: left;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            box-shadow: 0 0 8px #00e1ff;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        select option {
+            color: #000;
+        }
+
+        /* Botón principal */
+        button {
+            background: linear-gradient(135deg, #00ff9d, #00b8ff);
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #00b8ff, #00ff9d);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Enlace de cierre de sesión */
+        .logout {
+            display: inline-block;
+            margin-top: 25px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logout:hover {
+            color: #ff6666;
+            text-shadow: 0 0 8px #ff6666;
+        }
+
+        /* Responsivo */
+        @media (max-width: 450px) {
+            .form-container {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Tema de color cambiante (modo divertido) */
+        @keyframes cambioColor {
+            0% {
+                background: linear-gradient(135deg, #00b4db, #0083b0);
+            }
+
+            25% {
+                background: linear-gradient(135deg, #00ff9d, #00b8ff);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #7f00ff, #e100ff);
+            }
+
+            75% {
+                background: linear-gradient(135deg, #ff6a00, #ee0979);
+            }
+
+            100% {
+                background: linear-gradient(135deg, #00b4db, #0083b0);
+            }
+        }
+
+        body.modo-color {
+            animation: cambioColor 15s infinite alternate;
+        }
+    </style>
+</head>
+
+<body class="modo-color">
+    <div class="form-container">
+        <h1>🩺 Agendar una cita</h1>
+        <p class="bienvenida">Bienvenido, <strong>{{ request.user.username }}</strong></p>
+
+        {% if messages %}
+        <div class="mensajes">
+            {% for message in messages %}
+            <p class="mensaje">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- 🔽 Sección de Citas del Paciente -->
+        <details class="ver-citas">
+            <summary>📋 Ver mis citas</summary>
+            {% if citas %}
+            <ul>
+                {% for cita in citas %}
+                <li>
+                    ✔️<strong>{{ cita.especialidad.nombre }}</strong> con
+                    <em>{{ cita.medico.username }}</em>
+                     {{ cita.fecha_hora|date:"d/m/Y H:i" }}
+                    <span>({{ cita.estado }})⏱️</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>😕 No tienes citas agendadas todavía.</p>
+            {% endif %}
+        </details>
+
+        <form method="post" class="formulario">
+            {% csrf_token %}
+
+            <label for="especialidad">🩺 Especialidad:</label>
+            <select name="especialidad" id="especialidad" required>
+                <option value="">Seleccione una especialidad</option>
+                {% for especialidad in especialidades %}
+                <option value="{{ especialidad.id }}">{{ especialidad.nombre }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="medico">👨‍⚕️ Médico:</label>
+            <select name="medico" id="medico" required>
+                <option value="">Seleccione un médico</option>
+            </select>
+
+            <label for="fecha_hora">📅 Fecha y hora:</label>
+            <input type="datetime-local" name="fecha_hora" id="fecha_hora" required>
+
+            <button type="submit">💾 Agendar</button>
+        </form>
+
+        <a href="{% url 'logout' %}" class="logout">🚪 Cerrar sesión</a>
+    </div>
+
+    <script>
+        document.getElementById('especialidad').addEventListener('change', function () {
+            const especialidadId = this.value;
+            const medicoSelect = document.getElementById('medico');
+            medicoSelect.innerHTML = '<option value="">Cargando médicos...</option>';
+
+            if (especialidadId) {
+                fetch(`/obtener_medicos/${especialidadId}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        medicoSelect.innerHTML = '<option value="">Seleccione un médico</option>';
+                        data.medicos.forEach(medico => {
+                            const option = document.createElement('option');
+                            option.value = medico.id;
+                            option.textContent = medico.nombre;
+                            medicoSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        medicoSelect.innerHTML = '<option value="">Error al cargar médicos</option>';
+                        console.error(error);
+                    });
+            } else {
+                medicoSelect.innerHTML = '<option value="">Seleccione una especialidad</option>';
+            }
+        });
+    </script>
+</body>
+
+
+
+</html>

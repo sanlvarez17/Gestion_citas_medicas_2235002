@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Historial Clínico - {{ cita.paciente.username }}</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <div>
+    <label>Descripción:</label><br>
+    <textarea name="descripcion" rows="3" required></textarea>
+  </div>
+  <div>
+    <label>Diagnóstico:</label><br>
+    <textarea name="diagnostico" rows="3" required></textarea>
+  </div>
+  <div>
+    <label>Tratamiento:</label><br>
+    <textarea name="tratamiento" rows="3" required></textarea>
+  </div>
+  <button type="submit">Guardar Historial</button>
+</form>
+{% endblock %}

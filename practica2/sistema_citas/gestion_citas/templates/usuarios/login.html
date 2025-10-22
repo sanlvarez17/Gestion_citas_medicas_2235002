@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    /* Fondo general */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      animation: fondoAnimado 15s infinite alternate;
+    }
+
+    /* Fondo animado */
+    @keyframes fondoAnimado {
+      0% { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+      25% { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+      50% { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
+      75% { background: linear-gradient(135deg, #00b09b, #96c93d); }
+      100% { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+    }
+
+    /* Contenedor del formulario */
+    .form-container {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      animation: aparecer 0.8s ease-in-out;
+    }
+
+    @keyframes aparecer {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Título */
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    /* Mensajes de error o info */
+    .mensaje {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffea00;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      animation: parpadeo 1s infinite alternate;
+    }
+
+    @keyframes parpadeo {
+      from { opacity: 1; }
+      to { opacity: 0.6; }
+    }
+
+    /* Campos del formulario */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      text-align: left;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      box-shadow: 0 0 10px #00e1ff;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Botón de inicio */
+    button {
+      background: linear-gradient(135deg, #00ff9d, #00b8ff);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #00b8ff, #00ff9d);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Enlace de registro */
+    p {
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: #00ffea;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      color: #ff66b3;
+      text-shadow: 0 0 8px #ff66b3;
+    }
+
+    /* Responsive */
+    @media (max-width: 450px) {
+      .form-container {
+        width: 90%;
+        padding: 30px 20px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h1>🔐 Iniciar Sesión</h1>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="mensaje">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <label for="username">👤 Usuario</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">🔑 Contraseña</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Entrar 🚀</button>
+    </form>
+
+    <p>¿No tienes cuenta?  
+      <a href="{% url 'registro' %}">Regístrate aquí</a>
+
+    </p>
+    <p>¿Eres Administrador?  
+      <a href="http://127.0.0.1:8000/admin/login/?next=/admin/">Admin</a>
+
+    </p>
+  </div>
+</body>
+</html>

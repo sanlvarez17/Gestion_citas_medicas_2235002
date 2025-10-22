@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Usuario</title>
+    <link rel="stylesheet" href="{% static 'usuarios/estilos.css' %}">
+</head>
+<body>
+    <h1>Crear Usuario</h1>
+    <div class="container">
+        <form method="POST">
+            {% csrf_token %}
+            <label for="tipo">Tipo de Usuario:</label>
+            {{ form.tipo }}
+            <button type="submit">Guardar</button>
+        </form>
+        <br>
+        <a href="{% url 'lista_usuarios' %}">⬅ Volver</a>
+    </div>
+</body>
+</html>

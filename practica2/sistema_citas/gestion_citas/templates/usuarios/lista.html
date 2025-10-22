@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuarios</title>
+    <link rel="stylesheet" href="{% static 'usuarios/estilos.css' %}">
+</head>
+<body>
+    <h1>Lista de Usuarios</h1>
+    <div class="container">
+        <a href="{% url 'crear_usuario' %}">➕ Crear Usuario</a>
+        <ul>
+            {% for usuario in usuarios %}
+                <li>
+                    {{ usuario.tipo }}
+                    <a href="{% url 'eliminar_usuario' usuario.id %}">Eliminar</a>
+                </li>
+            {% empty %}
+                <p>No hay usuarios registrados.</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

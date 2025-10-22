@@ -1,0 +1,179 @@
+/* ==== FUENTES Y COLORES ==== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Montserrat:wght@600&display=swap');
+
+:root {
+    --color-principal: #4b7bec;
+    --color-secundario: #3867d6;
+    --color-acento: #20bf6b;
+    --color-fondo: #f4f6fb;
+    --color-blanco: #ffffff;
+    --color-texto: #2d3436;
+    --color-borde: #dcdde1;
+    --color-peligro: #ff4757;
+    --color-peligro-hover: #e84118;
+    --sombra: 0 6px 15px rgba(0, 0, 0, 0.08);
+    --radio: 12px;
+}
+
+/* ==== GLOBAL ==== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #dfe6e9 0%, #f5f6fa 100%);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* ==== TÍTULO ==== */
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(90deg, var(--color-principal), var(--color-acento));
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 25px 0;
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: 2.2rem;
+    box-shadow: var(--sombra);
+}
+
+/* ==== CONTENEDOR ==== */
+.container {
+    max-width: 650px;
+    margin: 50px auto;
+    background: var(--color-blanco);
+    padding: 35px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* ==== BOTONES ==== */
+button,
+.btn {
+    display: inline-block;
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: var(--radio);
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(75, 123, 236, 0.3);
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--color-secundario);
+    transform: translateY(-2px);
+}
+
+/* ==== FORMULARIO ==== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--color-secundario);
+    letter-spacing: 0.5px;
+}
+
+select,
+input {
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease-in-out;
+}
+
+select:focus,
+input:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px rgba(75, 123, 236, 0.15);
+    outline: none;
+}
+
+/* ==== LISTA ==== */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-fondo);
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border-radius: var(--radio);
+    border: 1px solid var(--color-borde);
+    transition: all 0.2s ease-in-out;
+}
+
+li:hover {
+    background-color: #eef2fa;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+/* ==== BOTÓN ELIMINAR ==== */
+li a {
+    background-color: var(--color-peligro);
+    color: var(--color-blanco);
+    padding: 6px 14px;
+    border-radius: var(--radio);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+li a:hover {
+    background-color: var(--color-peligro-hover);
+    transform: scale(1.05);
+}
+
+/* ==== ENLACES NORMALES ==== */
+a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--color-secundario);
+}
+
+/* ==== ANIMACIÓN ==== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    .container {
+        margin: 30px 15px;
+        padding: 25px;
+    }
+}
